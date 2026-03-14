@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Xogta isticmaalaha nidaamka",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User ID-ga Firebase" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "calculationCount": { "type": "integer" },
+        "createdAt": { "type": "integer", "description": "Timestamp-ka xilliga la abuuray" },
+        "lastActive": { "type": "integer", "description": "Timestamp-ka xilliga ugu dambeysay ee uu online ahaa" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "HistoryEntry": {
+      "title": "Calculation History",
+      "description": "Taariikhda xisaabaadka uu sameeyey isticmaalaha",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "inputs": { "type": "object" },
+        "results": { "type": "object" },
+        "formattedDate": { "type": "string" }
+      },
+      "required": ["uid", "timestamp", "inputs", "results"]
+    },
+    "FeedbackEntry": {
+      "title": "Feedback & Complaints",
+      "description": "Cabashooyinka iyo jawaab-celinta macaamiisha",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "type": { "type": "string", "enum": ["praise", "suggestion", "complaint"] },
+        "category": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "status": { "type": "string", "enum": ["new", "read"] }
+      },
+      "required": ["uid", "type", "details", "timestamp"]
+    },
+    "Branding": {
+      "title": "App Branding",
+      "description": "Habaynta muuqaalka iyo magaca nidaamka",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "secondaryColor": { "type": "string" },
+        "welcomeText": { "type": "string" },
+        "logoUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "Inverter": {
+      "title": "Solar Inverter",
+      "description": "Xogta qalabka Inverter-ka",
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "brand": { "type": "string" },
+        "capacityKw": { "type": "number" },
+        "maxPvW": { "type": "number" },
+        "mpptCount": { "type": "integer" }
+      }
+    },
+    "QRCode": {
+      "title": "QR Code Config",
+      "description": "Habaynta QR Code-ka nidaamka",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "title": { "type": "string" },
+        "updatedAt": { "type": "integer" }
+      }
+    },
+    "Product": {
+      "title": "Market Product",
+      "description": "Xogta alaabta suuqa",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string", "format": "uri" },
+        "description": { "type": "string" },
+        "stockStatus": { "type": "string", "enum": ["in-stock", "out-of-stock"] },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["name", "price", "category"]
+    },
+    "Category": {
+      "title": "Product Category",
+      "description": "Qaybaha alaabta",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["name"]
+    },
+    "Order": {
+      "title": "Market Order",
+      "description": "Dalabaadka macaamiisha",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "products": { "type": "array" },
+        "total": { "type": "number" },
+        "location": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"] },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["userId", "products", "total", "location", "phone"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Xogta isticmaalayaasha"
+    },
+    "/history/{historyId}": {
+      "schema": "HistoryEntry",
+      "description": "Taariikhda xisaabaadka (Calculations)"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "FeedbackEntry",
+      "description": "Cabashooyinka iyo jawaab-celinta (Complaints)"
+    },
+    "/admin_panel/branding": {
+      "schema": "Branding",
+      "description": "Habaynta muuqaalka nidaamka"
+    },
+    "/settings/{inverterId}": {
+      "schema": "Inverter",
+      "description": "Xogta qalabka Inverter-ka"
+    },
+    "/qr_codes/{qrId}": {
+      "schema": "QRCode",
+      "description": "Xogta QR Code-ka"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Alaabta suuqa"
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Qaybaha alaabta"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Dalabaadka macaamiisha"
+    },
+    "/test/connection": {
+      "schema": { "type": "object", "properties": { "status": { "type": "string" } } },
+      "description": "Tijaabada xiriirka database-ka"
+    }
+  }
+}
